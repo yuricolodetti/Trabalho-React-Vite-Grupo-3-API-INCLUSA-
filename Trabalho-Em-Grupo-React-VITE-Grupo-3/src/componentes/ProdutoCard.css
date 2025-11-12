@@ -1,0 +1,169 @@
+.produto-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  padding: 16px;
+}
+
+.produto-card:hover {
+  transform: translateY(-8px) scale(1.01);
+}
+
+.produto-card-header {
+  margin-bottom: 12px;
+}
+
+.produto-categoria {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 69, 19, 0.1) 0%,
+    rgba(210, 105, 30, 0.1) 100%
+  );
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.produto-categoria svg {
+  font-size: 0.7rem;
+}
+
+.produto-imagem-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(139, 69, 19, 0.03);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.produto-card-imagem {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: block;
+}
+
+.produto-card.hovered .produto-card-imagem,
+.produto-card:hover .produto-card-imagem {
+  transform: scale(1.04);
+}
+
+.produto-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.produto-nome {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.3;
+  min-height: 3.2em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.produto-preco {
+  margin-top: auto;
+}
+
+.produto-preco-valor {
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.produto-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.produto-btn {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+
+.produto-btn.adding {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.produto-btn svg {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1024px) {
+  .produto-card-imagem {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 768px) {
+  .produto-card {
+    padding: 14px;
+  }
+  .produto-card-imagem {
+    width: 120px;
+    height: 120px;
+  }
+  .produto-nome {
+    min-height: 2.8em;
+  }
+}
+
+@media (max-width: 480px) {
+  .produto-card-actions {
+    flex-direction: column;
+  }
+
+  .produto-btn {
+    width: 100%;
+  }
+
+  .produto-nome {
+    min-height: auto;
+    -webkit-line-clamp: 3;
+  }
+
+  .produto-card-imagem {
+    width: 100px;
+    height: 100px;
+  }
+}
